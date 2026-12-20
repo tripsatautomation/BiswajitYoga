@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biswajit Maity, yoga trainer</title>
+<meta name="description" content="Biswajit Maity, certified yoga practitioner and trainer from Morarji Desai National Institute of Yoga. Customised yoga programmes for your health needs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<!--
+  HOW TO FILL THE PLACEHOLDERS (no code needed for the first two)
+  1. Trainer's photo:      save it as  images/trainer.jpg
+  2. Testimonial videos:   save them as  testimonials/testimonial-1.mp4, -2.mp4, -3.mp4
+  3. Contact details:      search for "CONTACT" below and follow the note there
+-->
+
+<style>
+  :root {
+    --wall: #0d3b40;
+    --wall-deep: #082a2e;
+    --paper: #f1f6f5;
+    --ink: #0f2c30;
+    --ink-soft: #47656a;
+    --line: #b9cecd;
+    --marigold: #ffc83d;
+    --on-wall: #eaf4f3;
+    --on-wall-soft: #a9c8c8;
+    --radius: 14px;
+    --gutter: clamp(20px, 5vw, 72px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Mukta", "Avenir Next", "Segoe UI", sans-serif;
+    font-size: 1.125rem; line-height: 1.5;
+    color: var(--ink); background: var(--paper);
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; padding-inline: var(--gutter); }
+  h1, h2 { font-weight: 800; line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: clamp(2.25rem, 4vw, 3.25rem); }
+  a:focus-visible, video:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+
+  /* Hero */
+  .hero { background: var(--wall); color: var(--on-wall); }
+  .hero .wrap {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px); align-items: center;
+    padding-block: clamp(40px, 6vw, 80px);
+  }
+  h1 { font-size: clamp(3.5rem, 10vw, 8.5rem); line-height: .88; letter-spacing: -0.035em; }
+  .credential { margin-top: 28px; font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.35; max-width: 26em; }
+  .credential strong { display: block; color: var(--marigold); font-weight: 700; }
+  .button {
+    display: inline-block; margin-top: 32px; padding: 14px 28px;
+    background: var(--marigold); color: var(--wall-deep);
+    font-weight: 700; text-decoration: none; border-radius: 999px;
+  }
+  .button:hover { background: #ffd871; }
+
+  /* Media frames and their placeholders */
+  .frame { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--wall-deep); }
+  .frame > img, .frame > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .portrait { aspect-ratio: 4 / 5; width: 100%; max-width: 440px; justify-self: end; }
+  .reel { aspect-ratio: 9 / 16; }
+  .empty {
+    position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px;
+    text-align: center; padding: 20px; border: 2px dashed; border-radius: var(--radius);
+  }
+  .empty svg { width: 56px; height: 56px; }
+  .portrait .empty { color: var(--on-wall-soft); border-color: #3f7176; }
+  .reel .empty { color: var(--ink-soft); border-color: var(--line); background: #e3edec; }
+  .frame.filled .empty { display: none; }
+  .frame:not(.filled) > .slot { visibility: hidden; }
+
+  /* Customised programmes */
+  .programmes .wrap {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px clamp(32px, 6vw, 96px); padding-block: clamp(56px, 8vw, 104px);
+  }
+  .programmes h2 { font-size: clamp(2.5rem, 5vw, 4.25rem); }
+  .programmes .lead { margin-top: 24px; font-size: 1.25rem; max-width: 30em; }
+  .programmes .note { margin-top: 20px; color: var(--ink-soft); font-size: 1rem; max-width: 34em; }
+  .needs h3 { font-size: 1.125rem; font-weight: 500; color: var(--ink-soft); padding-bottom: 12px; }
+  .needs ul { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
+  .needs li { border-top: 1px solid var(--line); padding-block: 12px; font-size: clamp(1.35rem, 2vw, 1.65rem); font-weight: 700; line-height: 1.3; }
+  #poses { border-top: 1px solid var(--line); }
+
+  /* Video grids: the heading takes the first cell */
+  section.videos { padding-block: clamp(56px, 8vw, 104px); }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; }
+  .intro { align-self: end; padding-bottom: 44px; }
+  .intro p { margin-top: 16px; color: var(--ink-soft); max-width: 22em; }
+  .pose { font-weight: 700; font-size: 1.2rem; line-height: 1.25; margin-top: 14px; }
+  .sub { color: var(--ink-soft); font-size: 1rem; line-height: 1.35; }
+  #students { border-top: 1px solid var(--line); }
+
+  /* Contact */
+  .contact { background: var(--wall-deep); color: var(--on-wall); }
+  .contact .wrap {
+    display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; justify-content: space-between;
+    padding-block: clamp(48px, 6vw, 80px);
+  }
+  .contact p { margin-top: 12px; color: var(--on-wall-soft); }
+  .contact ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: 1.25rem; }
+  .contact li span { color: var(--on-wall-soft); display: inline-block; min-width: 6.5em; }
+  .contact a { color: var(--marigold); }
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    .programmes .wrap { grid-template-columns: minmax(0, 1fr); }
+    .portrait { justify-self: start; max-width: none; }
+    /* Swipe sideways through the reels */
+    .grid {
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+      flex-wrap: nowrap; padding-bottom: 12px;
+    }
+    .grid figure { flex: 0 0 76%; scroll-snap-align: start; }
+    .intro { padding-bottom: 28px; }
+  }
+  @media (min-width: 681px) { .intro.outside { display: none; } }
+  @media (max-width: 680px) { .intro.inside { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Biswajit Maity</h1>
+      <p class="credential"><strong>Certified yoga practitioner and Trainer</strong>Morarji Desai National Institute of Yoga</p>
+      <a class="button" href="#poses">Watch the poses</a>
+    </div>
+    <div class="frame portrait">
+      <div class="empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <span>Trainer’s photo</span>
+      </div>
+      <img class="slot" src="images/trainer.jpg" alt="Biswajit Maity">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="programmes" id="programmes">
+    <div class="wrap">
+      <div>
+        <h2>Different people need different yoga</h2>
+        <p class="lead">Biswajit provides customised training programmes, planned around your health problems and what you want from your practice.</p>
+        <p class="note">Yoga supports your medical treatment and does not replace it. Please check with your doctor before you start.</p>
+      </div>
+      <div class="needs">
+        <h3>Customised programmes for</h3>
+        <ul>
+          <li>Diseases and health conditions</li>
+          <li>Injuries</li>
+          <li>Blood pressure (BP)</li>
+          <li>Sugar (diabetes)</li>
+          <li>Mental stress and anxiety</li>
+          <li>Other personal requirements</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="videos" id="poses">
+    <div class="wrap">
+      <div class="intro outside"><h2>Watch the poses</h2><p>Each video names the pose and explains its benefits.</p></div>
+      <div class="grid">
+        <div class="intro inside"><h2>Watch the poses</h2><p>Each video names the pose and explains its benefits.</p></div>
+
+        <figure>
+          <div class="frame reel"><video controls playsinline preload="none" poster="posters/chakrasana.jpg" src="videos/chakrasana.mp4" aria-label="Chakrasana, Wheel Pose"></video></div>
+          <figcaption><p class="pose">Chakrasana</p><p class="sub">Wheel Pose</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame reel"><video controls playsinline preload="none" poster="posters/bhujangasana.jpg" src="videos/bhujangasana.mp4" aria-label="Bhujangasana, Cobra Pose with wall support"></video></div>
+          <figcaption><p class="pose">Bhujangasana</p><p class="sub">Cobra Pose, with wall support</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame reel"><video controls playsinline preload="none" poster="posters/pigeon-flow.jpg" src="videos/pigeon-flow.mp4" aria-label="Eka Pada Rajakapotasana, Downward Dog to Pigeon Pose"></video></div>
+          <figcaption><p class="pose">Eka Pada Rajakapotasana</p><p class="sub">Downward Dog to Pigeon Pose</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame reel"><video controls playsinline preload="none" poster="posters/headstand-before-after.jpg" src="videos/headstand-before-after.mp4" aria-label="Mukta Hasta Shirshasana, posture before and after correction"></video></div>
+          <figcaption><p class="pose">Mukta Hasta Shirshasana</p><p class="sub">Posture before and after correction</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame reel"><video controls playsinline preload="none" poster="posters/headstand-step-by-step.jpg" src="videos/headstand-step-by-step.mp4" aria-label="Mukta Hasta Shirshasana, lifting into Tripod Headstand"></video></div>
+          <figcaption><p class="pose">Mukta Hasta Shirshasana</p><p class="sub">Lifting into Tripod Headstand</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame reel"><video controls playsinline preload="none" poster="posters/headstand-hold.jpg" src="videos/headstand-hold.mp4" aria-label="Mukta Hasta Shirshasana, holding Tripod Headstand"></video></div>
+          <figcaption><p class="pose">Mukta Hasta Shirshasana</p><p class="sub">Holding Tripod Headstand</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame reel"><video controls playsinline preload="none" poster="posters/headstand-free-hand.jpg" src="videos/headstand-free-hand.mp4" aria-label="Mukta Hasta Shirshasana, Free-Hand Headstand"></video></div>
+          <figcaption><p class="pose">Mukta Hasta Shirshasana</p><p class="sub">Free-Hand Headstand</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="videos" id="students">
+    <div class="wrap">
+      <div class="intro outside"><h2>From the students</h2></div>
+      <div class="grid">
+        <div class="intro inside"><h2>From the students</h2></div>
+
+        <!-- To show a name under a testimonial, replace "Student name" -->
+        <figure>
+          <div class="frame reel">
+            <div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></svg><span>Testimonial video 1</span></div>
+            <video class="slot" controls playsinline preload="metadata" src="testimonials/testimonial-1.mp4" aria-label="Student testimonial 1"></video>
+          </div>
+          <figcaption><p class="pose">Student name</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame reel">
+            <div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></svg><span>Testimonial video 2</span></div>
+            <video class="slot" controls playsinline preload="metadata" src="testimonials/testimonial-2.mp4" aria-label="Student testimonial 2"></video>
+          </div>
+          <figcaption><p class="pose">Student name</p></figcaption>
+        </figure>
+        <figure>
+          <div class="frame reel">
+            <div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></svg><span>Testimonial video 3</span></div>
+            <video class="slot" controls playsinline preload="metadata" src="testimonials/testimonial-3.mp4" aria-label="Student testimonial 3"></video>
+          </div>
+          <figcaption><p class="pose">Student name</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div><h2>Train with Biswajit</h2><p>For yoga training and a healthy lifestyle.</p></div>
+    <!-- CONTACT: replace the text below, for example
+         <a href="https://wa.me/91XXXXXXXXXX">+91 XXXXX XXXXX</a>
+         <a href="https://instagram.com/USERNAME">@USERNAME</a> -->
+    <ul>
+      <li><span>WhatsApp</span> Add number</li>
+      <li><span>Instagram</span> Add page name</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // A placeholder disappears as soon as its photo or video file exists.
+  document.querySelectorAll('.slot').forEach(function (el) {
+    var show = function () { el.parentElement.classList.add('filled'); };
+    if (el.tagName === 'IMG') {
+      if (el.complete && el.naturalWidth) show(); else el.addEventListener('load', show);
+    } else {
+      if (el.readyState >= 1) show(); else el.addEventListener('loadedmetadata', show);
+    }
+  });
+  // Starting one video pauses the others.
+  var videos = document.querySelectorAll('video');
+  videos.forEach(function (v) {
+    v.addEventListener('play', function () {
+      videos.forEach(function (o) { if (o !== v) o.pause(); });
+    });
+  });
+</script>
+</body>
+</html>
