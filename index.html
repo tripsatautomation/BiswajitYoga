@@ -43,10 +43,13 @@
 
   /* Hero */
   .hero { background: var(--wall); color: var(--on-wall); }
+  .menu { max-width: 1320px; margin: 0 auto; padding: 12px var(--gutter) 0; display: flex; justify-content: flex-end; gap: clamp(14px, 3vw, 32px); font-size: 1.0625rem; }
+  .menu a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-wall); text-decoration: none; }
+  .menu a:hover { color: var(--marigold); }
   .hero .wrap {
     display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: clamp(32px, 6vw, 96px); align-items: center;
-    padding-block: clamp(40px, 6vw, 80px);
+    padding-block: clamp(28px, 4vw, 56px) clamp(40px, 6vw, 80px);
   }
   h1 { font-size: clamp(3.5rem, 10vw, 8.5rem); line-height: .88; letter-spacing: -0.035em; }
   .credential { margin-top: 28px; font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.35; max-width: 26em; }
@@ -120,6 +123,7 @@
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 680px) {
+    .menu { justify-content: space-between; }
     .hero .wrap { grid-template-columns: minmax(0, 1fr); }
     .programmes .wrap { grid-template-columns: minmax(0, 1fr); }
     .portrait { justify-self: start; max-width: none; }
@@ -140,6 +144,12 @@
 <body>
 
 <header class="hero">
+  <nav class="menu" aria-label="Main">
+    <a href="#programmes">Programmes</a>
+    <a href="#poses">Poses</a>
+    <a href="articles.html">Articles</a>
+    <a href="#contact">Contact</a>
+  </nav>
   <div class="wrap">
     <div>
       <h1>Biswajit Maity</h1>
